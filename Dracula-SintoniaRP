@@ -1,1 +1,198 @@
-loadstring(game:HttpGet("https://cdn.luaprotect.dev/u/b73abd/PLXwSx8vdEhavXoi"))()
+-- Garante que o jogo carregou totalmente
+if not game:IsLoaded() then game.Loaded:Wait() end
+
+local CoreGui = game:GetService("CoreGui")
+local MarketplaceService = game:GetService("MarketplaceService")
+
+-- Remove interface antiga se existir
+if CoreGui:FindFirstChild("DracoswHubGui") then
+    CoreGui.DracoswHubGui:Destroy()
+end
+
+-- Criando a ScreenGui principal
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "DracoswHubGui"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = CoreGui
+
+-- Frame Principal (Largura Mantida, Altura Menor e FIXO)
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 550, 0, 230)
+MainFrame.Position = UDim2.new(0.5, -275, 0.5, -115)
+MainFrame.BackgroundColor3 = Color3.fromRGB(12, 12, 12) -- Preto fosco
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = false
+MainFrame.Draggable = false -- Interface fixa
+MainFrame.Parent = ScreenGui
+
+-- Bordas Arredondadas da Janela
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 14)
+UICorner.Parent = MainFrame
+
+-- Contorno Vermelho Estilizado
+local UIStroke = Instance.new("UIStroke")
+UIStroke.Color = Color3.fromRGB(255, 30, 60)
+UIStroke.Thickness = 3
+UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+UIStroke.Parent = MainFrame
+
+-- Gradiente para a Borda Vermelha
+local StrokeGradient = Instance.new("UIGradient")
+StrokeGradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 0, 50)),
+    ColorSequenceKeypoint.new(0.50, Color3.fromRGB(255, 80, 100)),
+    ColorSequenceKeypoint.new(1.00, Color3.fromRGB(200, 0, 40))
+}
+StrokeGradient.Rotation = 45
+StrokeGradient.Parent = UIStroke
+
+-- Linha de Detalhe Interna Superior
+local TopRedLine = Instance.new("Frame")
+TopRedLine.Name = "TopRedLine"
+TopRedLine.Size = UDim2.new(1, -20, 0, 2)
+TopRedLine.Position = UDim2.new(0, 10, 0, 55)
+TopRedLine.BackgroundColor3 = Color3.fromRGB(255, 30, 60)
+TopRedLine.BorderSizePixel = 0
+TopRedLine.Parent = MainFrame
+
+local LineGradient = Instance.new("UIGradient")
+LineGradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 0, 50)),
+    ColorSequenceKeypoint.new(0.50, Color3.fromRGB(255, 100, 120)),
+    ColorSequenceKeypoint.new(1.00, Color3.fromRGB(255, 0, 50))
+}
+LineGradient.Parent = TopRedLine
+
+-- Container do Título
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"
+Title.Size = UDim2.new(1, -50, 0, 50)
+Title.Position = UDim2.new(0, 10, 0, 2)
+Title.BackgroundTransparency = 1
+Title.RichText = true -- Habilita customização via HTML tags
+Title.Text = '<font color="rgb(255,30,60)">DRACOSW</font> <font color="rgb(255,255,255)">SCRIPT</font> <font color="rgb(255,30,60)">|</font> <font color="rgb(255,255,255)">UPDATE!!!</font>'
+Title.TextSize = 26 -- Tamanho grande das letras
+Title.Font = Enum.Font.FredokaOne
+Title.TextXAlignment = Enum.TextXAlignment.Center
+Title.Parent = MainFrame
+
+-- Botão de Fechar Menu (X)
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Name = "CloseBtn"
+CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+CloseBtn.Position = UDim2.new(1, -40, 0, 12)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(22, 22, 22)
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 50, 50)
+CloseBtn.TextSize = 16
+CloseBtn.Font = Enum.Font.SourceSansBold
+CloseBtn.Parent = MainFrame
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 8)
+CloseCorner.Parent = CloseBtn
+
+local CloseStroke = Instance.new("UIStroke")
+CloseStroke.Color = Color3.fromRGB(255, 30, 60)
+CloseStroke.Thickness = 1.8
+CloseStroke.Parent = CloseBtn
+
+CloseBtn.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- Container Central
+local ContentFrame = Instance.new("Frame")
+ContentFrame.Size = UDim2.new(1, -40, 1, -75)
+ContentFrame.Position = UDim2.new(0, 20, 0, 65)
+ContentFrame.BackgroundTransparency = 1
+ContentFrame.Parent = MainFrame
+
+-- Botão do Discord
+local DiscordBtn = Instance.new("TextButton")
+DiscordBtn.Name = "DiscordBtn"
+DiscordBtn.Size = UDim2.new(1, 0, 0, 65)
+DiscordBtn.Position = UDim2.new(0, 0, 0, 15)
+DiscordBtn.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
+DiscordBtn.Text = ""
+DiscordBtn.Parent = ContentFrame
+
+local BtnCorner = Instance.new("UICorner")
+BtnCorner.CornerRadius = UDim.new(0, 10)
+BtnCorner.Parent = DiscordBtn
+
+local BtnStroke = Instance.new("UIStroke")
+BtnStroke.Color = Color3.fromRGB(255, 30, 60)
+BtnStroke.Thickness = 2.2
+BtnStroke.Parent = DiscordBtn
+
+local BtnStrokeGradient = Instance.new("UIGradient")
+BtnStrokeGradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 30, 60)),
+    ColorSequenceKeypoint.new(1.00, Color3.fromRGB(180, 0, 40))
+}
+BtnStrokeGradient.Parent = BtnStroke
+
+-- Adesivo do Discord
+local DiscordIcon = Instance.new("ImageLabel")
+DiscordIcon.Name = "DiscordIcon"
+DiscordIcon.Size = UDim2.new(0, 42, 0, 42)
+DiscordIcon.Position = UDim2.new(0, 18, 0.5, -21)
+DiscordIcon.BackgroundTransparency = 1
+DiscordIcon.Parent = DiscordBtn
+
+-- Função para carregar o ID do Adesivo do Roblox
+task.spawn(function()
+    local decalAssetId = 132825744969037
+    local success, assetInfo = pcall(function()
+        return MarketplaceService:GetProductInfo(decalAssetId)
+    end)
+
+    if success and assetInfo and assetInfo.AssetTypeId == 13 then
+        DiscordIcon.Image = "rbxassetid://" .. tostring(decalAssetId)
+    else
+        DiscordIcon.Image = "http://www.roblox.com/asset/?id=" .. tostring(decalAssetId)
+    end
+end)
+
+-- Texto do Botão
+local BtnText = Instance.new("TextLabel")
+BtnText.Name = "BtnText"
+BtnText.Size = UDim2.new(1, -80, 1, 0)
+BtnText.Position = UDim2.new(0, 70, 0, 0)
+BtnText.BackgroundTransparency = 1
+BtnText.Text = "LINK SCRIPT IN DISCORD"
+BtnText.TextColor3 = Color3.fromRGB(255, 255, 255)
+BtnText.TextSize = 18
+BtnText.Font = Enum.Font.GothamBold
+BtnText.TextXAlignment = Enum.TextXAlignment.Left
+BtnText.Parent = DiscordBtn
+
+-- Texto de Status
+local StatusLabel = Instance.new("TextLabel")
+StatusLabel.Size = UDim2.new(1, 0, 0, 25)
+StatusLabel.Position = UDim2.new(0, 0, 1, -28)
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.Text = ""
+StatusLabel.TextColor3 = Color3.fromRGB(0, 255, 120)
+StatusLabel.TextSize = 14
+StatusLabel.Font = Enum.Font.GothamMedium
+StatusLabel.Parent = MainFrame
+
+-- Função de Cópia
+DiscordBtn.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard("https://discord.gg/YP5Nw6wx4P")
+        StatusLabel.Text = "✓ Link do Discord copiado com sucesso!"
+        
+        BtnStroke.Color = Color3.fromRGB(0, 255, 120)
+        task.wait(1.5)
+        BtnStroke.Color = Color3.fromRGB(255, 30, 60)
+        StatusLabel.Text = ""
+    else
+        StatusLabel.TextColor3 = Color3.fromRGB(255, 50, 50)
+        StatusLabel.Text = "✕ Seu executor não suporta cópia automática."
+    end
+end)
